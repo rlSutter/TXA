@@ -35,6 +35,7 @@ In `docs/`, as Markdown (the release has them as PDF too):
 - `TECHNICAL-REFERENCE.md`: the formats and the TI engine's memory.
 - `PLAYERS-CARD.md`: how a player plays (the game writer makes one per game).
 - `MUSIC.md`: TXA music notation.
+- `GENEVE-FORK.md`: notes for porting the engine to the Myarc Geneve 9640.
 
 All but the Workbench Manual and the Language Reference are generated
 from the source (`tools/gendocs.py`), and `tests/docs_test.py` fails if

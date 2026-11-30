@@ -1215,11 +1215,16 @@ TI; the library had grown the count from 30.4M), the image unchanged.
   and 4 bytes left: space is its limit.
 
 ## Next
-1. TXA 1.0 is tagged (v1.0, 3 November 2026; full regression passing).  Rebecca pushes
-   txa-github.bundle to GitHub (docs/RELEASE.md) and attaches dist/txa-1.0.zip to the 1.0 release.
-2. Library candidate for 1.1: a WordIs (topic word) routine, which Lamplight, the Tutorial and
+1. TXA 1.0.2 is released (v1.0 3 November, v1.0.1 4 November, v1.0.2 5 November 2026; full
+   regression passing for each).  Rebecca publishes releases from her PC (docs/RELEASE.md).
+2. A fork for the Myarc Geneve 9640 begins in a new session from the checkpoint of 30 November
+   2026: docs/GENEVE-FORK.md (what carries over, what is the TI's, decisions to settle first).
+3. TI candidates from the SAMS Kernel 1.41.0 (docs/GENEVE-FORK.md, last section): AMSDET reads a
+   mapper register back, which a 4M SAMS board cannot answer (likely a real bug: port the kernel's
+   detection by behavior); check a disk-started game's quit on real hardware.
+4. Library candidate for 1.1: a WordIs (topic word) routine, which Lamplight, the Tutorial and
    Prior each define.
-3. Background jobs do not survive between conversation turns: run long regressions within a turn.
+5. Background jobs do not survive between conversation turns: run long regressions within a turn.
 
 ## M7 state (2 November 2026)
 All seven manuals in docs/ (LANGUAGE-REFERENCE, LIBRARY-REFERENCE, WORKBENCH-MANUAL, TUTORIAL,
