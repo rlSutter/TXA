@@ -88,7 +88,7 @@ LDR5   BL   @TRAMP
 LDR3   MOV  R8,R8              mapping turned on for paged pieces?
        JEQ  LDR3B
        LI   R12,>1E00          then back to pass-through, as at power-up
-       SBZ  1                  (the program's AMSDET expects it)
+       SBZ  1                  (as the program would find it from E/A)
 LDR3B  B    @>2000             the image's entry (KENTRY)
 
 * TRSRC - select the bank at address R5, copy R3 bytes from R1 to R2,

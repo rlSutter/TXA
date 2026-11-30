@@ -27,10 +27,10 @@ STR1   CLR  *R1+
        BL   @F18UNL
        BL   @F18DET
        BL   @TIPISC            a TIPI's CRU base (tipi.a99)
-       BL   @AMSDET
-       MOV  R0,R0
-       JEQ  STR2
-       BL   @AMSINI
+       BL   @AMSINI            SAMS: found by its pages, not by reading a
+*                              register back (1.0.3: a 4M board cannot); with
+*                              no card AMSSIZ counts 1 page, and the 512K
+*                              check refuses it
        C    @STMODE,@D2ST      test-play (mode 2): the story is in SAMS already,
        JNE  STR1S              and AMSSIZ's probe writes the last word of every
        LI   R0,128             page; the workbench needs 512K, so 128 pages

@@ -50,6 +50,8 @@ class Machine:
         self.map = list(range(16))   # window -> page
         self.ams_regs_visible = False
         self.ams_mapping = False
+        self.ams_readback = True    # False: a card whose registers cannot be read back (the 4M board)
+        self.ams_present = True     # False: no SAMS card at all (a plain 32K)
         self.f18a = f18a
         self.vram = bytearray(16384)
         self.vregs = [0] * 64
@@ -114,7 +116,7 @@ class Machine:
             return self.ams[self.page_of(addr) * 4096 + (addr & 0xFFF)]
         if addr < 0x6000:
             if self.ams_regs_visible and addr < 0x4020:
-                return self.map[(addr - 0x4000) >> 1]
+                return self.map[(addr - 0x4000) >> 1] if self.ams_readback else 0x00
             if self.tifdc is not None and self.tifdc.rom_on:
                 return self.tifdc.read(addr)
             if self.dsr_on:
@@ -298,9 +300,9 @@ class Machine:
             self.tifdc.cru_write(bit - 0x880, v)
             return
         if bit == 0xF00:          # >1E00 / 2
-            self.ams_regs_visible = bool(v)
+            self.ams_regs_visible = bool(v) and self.ams_present
         elif bit == 0xF01:
-            self.ams_mapping = bool(v)
+            self.ams_mapping = bool(v) and self.ams_present
         elif bit == 0x880:        # >1100 / 2: the fake disk controller ROM
             self.dsr_on = bool(v)
 

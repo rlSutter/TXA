@@ -32,13 +32,10 @@ STRT1  CLR  *R1+
 * the F18A: ask before unlocking (f18a.a99), then identify it
        BL   @F18UNL
        BL   @F18DET            R0 = 1 and F18FLG set if found
-* SAMS: detect in pass-through mode, then identity-map and count
-       BL   @AMSDET
-       MOV  R0,R0
-       JEQ  STRT2
+* SAMS: identity-map and count (no card: 1 page; 1.0.3, no read-back)
        BL   @AMSINI
        BL   @AMSSIZ            AMSPGS = pages
-STRT2  MOV  @F18FLG,R0
+       MOV  @F18FLG,R0
        JNE  STRT3
        B    @NOF18             no F18A: a Graphics I screen says so
 STRT3  LI   R0,14              version register

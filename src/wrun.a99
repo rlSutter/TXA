@@ -328,9 +328,9 @@ RL2    MOVB *R1+,*R2+
        JNE  RL2
        JMP  RL1
 RL9    LI   R12,AMSCRU         SAMS mapping off, as Editor/Assembler leaves it:
-       SBZ  1                  the engine's AMSDET probes the window-2
-*                              register, which with mapping on switches out the
-*                              very page AMSDET runs from (found in the simulator)
+       SBZ  1                  the engine starts as from E/A (its AMSINI
+*                              writes the identity map; its old AMSDET, gone
+*                              in 1.0.3, needed pass-through mode)
        B    @>2000             the engine's entry (KENTRY)
 RLTAB  BSS  6*9+2
 RLEND

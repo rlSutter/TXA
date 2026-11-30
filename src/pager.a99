@@ -1,7 +1,7 @@
 *======================================================================
 * pager.a99 - SAMS (AMS) page manager
 *
-* AMSDET and MAPPG come from The Lantern Coast.  AMSINI is simplified
+* MAPPG comes from The Lantern Coast.  AMSINI is simplified
 * (no slot bookkeeping yet) and AMSSIZ and AMSOFF are new.
 *
 * Windows are numbered by address nibble: window 2 = >2000, window >E
@@ -11,22 +11,10 @@
 * Rule: code that calls MAPPG must not live in the window it remaps.
 *======================================================================
 
-* AMSDET - detect a mapper.  Call in pass-through mode (before AMSINI).
-* Returns R0 = 1 if present, 0 if not.  Uses R1-R3, R12.  Leaf.
-AMSDET LI   R12,AMSCRU
-       SBO  0                  expose registers at >4000
-       MOV  @AMSREG+4,R1       save window-2 register
-       LI   R2,>1515           arbitrary probe value, same in both bytes
-       MOV  R2,@AMSREG+4
-       NOP                     let the bus settle before reading back
-       MOV  @AMSREG+4,R3
-       MOV  R1,@AMSREG+4       restore
-       SBZ  0                  registers hidden again
-       CLR  R0
-       CB   R2,R3              compare the byte the register latched
-       JNE  AMSD1
-       INC  R0
-AMSD1  RT
+* (AMSDET, which wrote a mapper register and read it back to find the
+* card, is gone (1.0.3, from the SAMS Kernel's 1.36.0): the 4M board's
+* mapper chip cannot return a register to the bus.  AMSSIZ finds the card
+* by its pages instead: with no card it counts 1.)
 
 * AMSINI - identity-map all 16 windows and switch mapping mode on.
 * Page n is then at address n<<12, so nothing the program sees moves.

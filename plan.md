@@ -1219,9 +1219,10 @@ TI; the library had grown the count from 30.4M), the image unchanged.
    regression passing for each).  Rebecca publishes releases from her PC (docs/RELEASE.md).
 2. A fork for the Myarc Geneve 9640 begins in a new session from the checkpoint of 30 November
    2026: docs/GENEVE-FORK.md (what carries over, what is the TI's, decisions to settle first).
-3. TI candidates from the SAMS Kernel 1.41.0 (docs/GENEVE-FORK.md, last section): AMSDET reads a
-   mapper register back, which a 4M SAMS board cannot answer (likely a real bug: port the kernel's
-   detection by behavior); check a disk-started game's quit on real hardware.
+3. 1.0.3 (30 November 2026): AMSDET is gone (it read a mapper register back, which a 4M SAMS
+   board cannot answer, so a working card was refused); the card is found by its pages
+   (tests/sams_detect_test.py; the simulator's ams_readback and ams_present model such a card and
+   no card).  The quit on a disk-started game checked: right (tests/m4_quit_test.py covers it).
 4. Library candidate for 1.1: a WordIs (topic word) routine, which Lamplight, the Tutorial and
    Prior each define.
 5. Background jobs do not survive between conversation turns: run long regressions within a turn.

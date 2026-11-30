@@ -1,3 +1,24 @@
+# TXA 1.0.3
+
+*30 November 2026*
+
+- **SAMS cards that cannot read back their registers now work.** TXA
+  checked for a SAMS card by writing one of its mapper registers and
+  reading it back. The 4M SAMS board's mapper chip has no way to return a
+  register, so the engine refused it ("TXA needs SAMS: 512K or more.") and
+  the workbench said "SAMS page 16 did not answer", although the card
+  works. TXA now finds the card by its memory pages alone, as the SAMS
+  Kernel does since its 1.36.0. A console with no SAMS card is still
+  refused, with the same messages. A new test models both: a card whose
+  registers read back nothing, and no card at all.
+- **Checked, not a bug:** the SAMS Kernel found that its disk-started
+  programs left the F18A in 30-row mode when they quit, so the console's
+  title screen came up wrong. TXA's quit is the same code however a game
+  was started, and puts the F18A back to 24 rows; the quit test now covers
+  a disk-started game as well as a cartridge.
+
+Everything else is as in 1.0.2.
+
 # TXA 1.0.2
 
 *5 November 2026*

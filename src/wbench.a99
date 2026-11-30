@@ -98,11 +98,10 @@ WS1    CLR  *R1+
        JNE  WS1
        BL   @F18UNL
        BL   @F18DET
-       BL   @AMSDET
-       MOV  R0,R0
-       JEQ  WS2
-       BL   @AMSINI
-WS2    LI   R0,30              80 columns, 30 rows, the font, colours
+       BL   @AMSINI            SAMS: no register read back (1.0.3: a 4M board
+*                              cannot answer); the page test (WPTEST) finds
+*                              a card that is missing or too small
+       LI   R0,30              80 columns, 30 rows, the font, colours
        MOV  R0,@ROWS
        BL   @T80ON
        BL   @TXCLS

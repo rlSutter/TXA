@@ -70,17 +70,14 @@ what it touches through `vmmem.a99`, `output.a99` and `input.a99` is not.
 5. **Where the fork lives**: a branch, or a new repository seeded from
    this one (tag `v1.0.2`), with TXA's MIT licence.
 
-## Candidates for the TI side, noted from the SAMS Kernel 1.41.0
+## From the SAMS Kernel 1.41.0, for the TI side (done in 1.0.3)
 
-Not done in 1.0.2; worth checking in a later TI release:
-
-- **Likely a real bug on 4M boards.** The kernel (1.36.0) finds the SAMS
-  card by what it does, not by reading a mapper register back, because the
-  4M board's mapper chip has no path that returns a register to the bus.
-  TXA's `AMSDET` (`src/pager.a99`) does read a register back, so on that
-  board it may report no SAMS and refuse to start. The fix is to port the
-  kernel's detection (map a page, write through the window, compare).
-- The kernel (1.35.1) found that quitting a disk-started program left the
-  F18A in 30-row mode, so the console's title came up wrong. TXA's QUIT
-  restores the video for the console (`m4_quit_test`), but a disk-started
-  game's quit on real hardware is worth a check.
+- **SAMS detection.** TXA's `AMSDET` found the card by reading a mapper
+  register back, which the 4M board cannot answer, so a working card was
+  refused. 1.0.3 removes it: the card is found by its pages
+  (`tests/sams_detect_test.py`). A Geneve engine does not use SAMS, but
+  any detection it needs should follow the same rule: test what the
+  memory does, not what a register reads back.
+- **The quit on a disk-started game** was checked and is right: TXA's QUIT
+  puts the F18A back to 24 rows however the game started
+  (`tests/m4_quit_test.py` now covers both).
